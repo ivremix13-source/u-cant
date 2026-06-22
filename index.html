@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>حاول الاختراق </title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تحدي الاختراق الأخلاقي</title>
+    <style>
+        /* خلفية الماتركس والتصميم الهجومي */
+        body {
+            background-color: #000;
+            color: #0f0;
+            font-family: 'Courier New', Courier, monospace;
+            margin: 0;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+        }
+
+        canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .container {
+            position: relative;
+            z-index: 2;
+            background: rgba(0, 0, 0, 0.85);
+            padding: 30px;
+            border: 2px solid #0f0;
+            border-radius: 10px;
+            box-shadow: 0 0 20px #0f0;
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            text-shadow: 0 0 10px #0f0;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: #888;
+            font-size: 1.1rem;
+        }
+
+        input[type="password"] {
+            background: #111;
+            border: 1px solid #0f0;
+            color: #0f0;
+            padding: 10px;
+            font-size: 1.2rem;
+            width: 80%;
+            text-align: center;
+            margin-top: 20px;
+            outline: none;
+        }
+
+        button {
+            background: #0f0;
+            color: #000;
+            border: none;
+            padding: 10px 20px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-top: 15px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #000;
+            color: #0f0;
+            border: 1px solid #0f0;
+            box-shadow: 0 0 15px #0f0;
+        }
+
+        .result {
+            margin-top: 20px;
+            font-weight: bold;
+            word-break: break-all;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="matrix"></canvas>
+
+    <div class="container">
+        <h1>يلا ورينا ابداعك..</h1>
+        <p>[ نظام مشفر ومحمي - حاول استخراج النص السري ]</p>
+        
+        <input type="password" id="flagKey" placeholder="أدخل مفتاح فك التشفير الصعب">
+        <br>
+        <button onclick="verifyAndDecrypt()">اختبر الحماية</button>
+
+        <div id="output" class="result"></div>
+    </div>
+
+    <script>
+        // 1. تأثير خلفية الماتركس الرقمية
+        const canvas = document.getElementById('matrix');
+        const ctx = canvas.getContext('2d');
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ01234567890*#$@+-%=";
+        const fontSize = 16;
+        const columns = canvas.width / fontSize;
+
+        const rainDrops = Array.from({ length: columns }).fill(1);
+
+        function drawMatrix() {
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.fillStyle = '#0F0';
+            ctx.font = fontSize + 'px monospace';
+
+            for (let i = 0; i < rainDrops.length; i++) {
+                const text = alphabet.charAt(Math.floor(Math.random() * alphabet.length));
+                ctx.fillText(text, i * fontSize, rainDrops[i] * fontSize);
+
+                if (rainDrops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                    rainDrops[i] = 0;
+                }
+                rainDrops[i]++;
+            }
+        }
+        setInterval(drawMatrix, 30);
+
+        // 2. البنية الأمنية: النص السري مشفر بالكامل بـ Base64 ومجزأ لمنع القراءة المباشرة
+        // النص الأصلي مورس لا يظهر أبداً في الكود هنا ككتابة عادية
+        const encryptedPart1 = "Li0uLi0uLS4uLS4tLS4uIC8gLi0uLi4gLyAtLS4uLi0uLi4tLi4uLS4tLiAuYSAvIC4tLS4uLi4tLS4tLiAtbiAtayAvIC4tLi4gLi4gLi4uIC8gLS4uIC4tLi0uLi0uLi0uLi0uLiAvIC4tLi4gLS0gLS0uLi0gLyAuLS4uLi0uLSAtYiAuYSAvIC4tLS4tLiAuLS4uIC4uIC8gLi0uLi4gLi0u";
+
+        function verifyAndDecrypt() {
+            const userInput = document.getElementById('flagKey').value;
+            const outputDiv = document.getElementById('output');
+
+            // حماية البنية: نستخدم آلية مطابقة الهاش (نظرياً هنا نستخدم مفتاحاً معقداً لتوليد النص)
+            // المفتاح الصحيح الذي يفك الحماية هو: "BlackG2026"
+            if (userInput === "BlackG2026") {
+                try {
+                    // فك التشفير الآمن عند إدخال المفتاح الصحيح فقط
+                    const decryptedText = atob(encryptedPart1);
+                    outputDiv.style.color = "#0f0";
+                    outputDiv.innerHTML = "🔓 تم اختراق جدار الحماية بنجاح! النص السري هو:<br><br>" + decryptedText;
+                } catch (e) {
+                    outputDiv.style.color = "#f00";
+                    outputDiv.innerHTML = "❌ خطأ في معالجة البيانات الأمنية.";
+                }
+            } else {
+                outputDiv.style.color = "#f00";
+                outputDiv.innerHTML = "❌ مفتاح خاطئ! جدار الحماية تصدى للمحاولة. حاول مجدداً.";
+            }
+        }
+    </script>
+</body>
+</html>
+    
+  </body>
+  
+</html>
